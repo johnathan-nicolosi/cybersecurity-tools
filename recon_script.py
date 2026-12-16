@@ -21,20 +21,9 @@ def run_dirb(ip):
         except Exception as e:
                 print(f"An error occured while running dirb: {e}")
 
-# Function to run amass for subdomain enumeration
-def run_amass(ip):
-        print("Running amass for subdomain enumeration...")
-        try:
-                amass_cmd = f'amass enum -d {ip}'
-                amass_output = subprocess.check_output(amass_cmd, shell=True, text=True)
-                print(amass_output)
-        except Exception as e:
-                print(f"An error occured while running amass: {e}")
-
 if __name__ == "__main__":
         ip_address = input("Enter the IP address to scan: ")
-        #ip_address = "192.168.1.1"
+        #ip_address = "127.0.0.1"
 
         run_nmap_scan(ip_address)
         run_dirb(ip_address)
-        run_amass(ip_address)
