@@ -21,9 +21,20 @@ def run_dirb(ip):
         except Exception as e:
                 print(f"An error occured while running dirb: {e}")
 
+# Function to run whatweb to identify web technologies
+def run_whatweb(ip):
+    print("Running whatweb to identify web technologies...")
+    try:
+        whatweb_cmd = f'whatweb http://{ip}'
+        whatweb_output = subprocess.check_output(whatweb_cmd, shell=True, text=True)
+        print(whatweb_output)
+    except Exception as e:
+        print(f"An error occurred while running whatweb: {e}")
+
 if __name__ == "__main__":
         ip_address = input("Enter the IP address to scan: ")
         #ip_address = "127.0.0.1"
 
         run_nmap_scan(ip_address)
         run_dirb(ip_address)
+        run_whatweb(ip_address)
